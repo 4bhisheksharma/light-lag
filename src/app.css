@@ -1,0 +1,406 @@
+:root {
+  --ground: #1c2fd4;
+  --deep: #1522a8;
+  --ink: #fff;
+  --light: #ffe14d;
+  --font: 'Martian Mono Variable', ui-monospace, Menlo, monospace;
+  --bar-weight: 600;
+  --focus: #ffe14d;
+  --sheet: #fff;
+  --sheet-ink: #101a6b;
+  --veil: rgb(10 16 90 / 0.6);
+}
+
+body {
+  font-stretch: 75%;
+  line-height: 1.55;
+}
+
+.page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(200deg, #2c45ee, var(--ground) 45%, #1726b8);
+}
+
+main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  container-type: size;
+}
+
+/* The picture. */
+.stage {
+  position: relative;
+  grid-area: 1 / 1;
+  min-height: 0;
+}
+
+.stage > * {
+  position: absolute;
+}
+
+.sky {
+  inset: 0;
+  overflow: visible;
+}
+
+.rings circle {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.17;
+  stroke-width: 1.25;
+}
+
+.way {
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 9;
+}
+
+.wave {
+  fill: none;
+  stroke: var(--light);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.wave.back {
+  stroke: #fff;
+}
+
+.body svg {
+  width: 100%;
+  height: 100%;
+}
+
+.there {
+  animation: arrive 700ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translate(40%, -30%) scale(0.7);
+  }
+}
+
+.pulse {
+  border: 3px solid var(--light);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: pulse 1.5s ease-out both;
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.riding {
+  top: 0;
+  left: 0;
+  max-width: min(17rem, 60%);
+  padding: 0.25rem 0.625rem;
+  overflow: hidden;
+  border-radius: 0.875rem 0.875rem 0.125rem;
+  background: var(--light);
+  color: #101a6b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.riding.back {
+  background: #fff;
+}
+
+.scale {
+  bottom: 0.5rem;
+  font-size: 0.8125rem;
+  color: #d5dbff;
+}
+
+/* The sentence. */
+.where {
+  grid-area: 1 / 1;
+  align-self: start;
+  position: relative;
+  padding: 0.25rem 1rem 0;
+  pointer-events: none;
+  container-type: inline-size;
+}
+
+.where > * {
+  width: fit-content;
+}
+
+.place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.35em;
+  pointer-events: auto;
+}
+
+.place .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.lag {
+  font-size: min(4rem, 11cqw);
+  font-weight: 750;
+  font-stretch: 87.5%;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.far {
+  max-width: min(21rem, 52cqw);
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #d5dbff;
+}
+
+.digits {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The conversation. */
+.talk {
+  grid-area: 2 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 0;
+  max-height: min(20rem, 48cqh);
+  padding: 0.75rem 1rem max(1rem, env(safe-area-inset-bottom));
+}
+
+.notice {
+  flex: none;
+  align-self: flex-end;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 1.375rem;
+  background: #fff;
+  color: #101a6b;
+  font-weight: 600;
+}
+
+.log {
+  display: grid;
+  gap: 1rem;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.4) transparent;
+  mask-image: linear-gradient(transparent, #000 0.75rem);
+}
+
+.log li {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.said,
+.reply {
+  width: fit-content;
+  max-width: 88%;
+  padding: 0.5rem 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.said {
+  justify-self: end;
+  border-radius: 1.125rem 1.125rem 0.25rem;
+  background: var(--light);
+  color: #101a6b;
+}
+
+.reply {
+  border-radius: 1.125rem 1.125rem 1.125rem 0.25rem;
+  background: #fff;
+  color: #101a6b;
+  animation: rise 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.state {
+  font-size: 0.8125rem;
+  color: #d5dbff;
+  font-variant-numeric: tabular-nums;
+}
+
+.said + .state {
+  justify-self: end;
+  text-align: right;
+}
+
+.empty button {
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+form {
+  flex: none;
+  display: flex;
+  gap: 0.5rem;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  height: 3.25rem;
+  padding: 0 1.125rem;
+  border: 0;
+  border-radius: 1.625rem;
+  background: #fff;
+  color: #101a6b;
+  text-overflow: ellipsis;
+}
+
+input::placeholder {
+  color: #5862ab;
+  opacity: 1;
+}
+
+.send {
+  height: 3.25rem;
+  padding: 0 1.375rem;
+  border-radius: 1.625rem;
+  background: var(--light);
+  color: #101a6b;
+  font-weight: 700;
+  transition: scale 120ms;
+}
+
+.send:active {
+  scale: 0.95;
+}
+
+/* The list of places. */
+.places {
+  margin: 1rem -0.75rem -0.5rem;
+}
+
+.places button {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 1rem;
+  text-align: left;
+}
+
+.places button[aria-current] {
+  background: #e3e7ff;
+}
+
+.places .dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--ground);
+}
+
+.places .dot svg {
+  width: 1.5rem;
+}
+
+.places .name {
+  font-weight: 600;
+}
+
+.places .time {
+  margin-left: auto;
+  font-size: 0.875rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .places button:not([aria-current]):hover {
+    background: #f0f2ff;
+  }
+}
+
+/* Wide screens: the conversation sits under the far end of the line. */
+@media (min-aspect-ratio: 1/1) and (min-width: 40rem) {
+  main {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  .where {
+    padding: 1rem 1.5rem 0;
+    width: 50%;
+  }
+
+  .lag {
+    font-size: min(5rem, 10.5cqw);
+  }
+
+  .talk {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: end;
+    width: min(27rem, 42vw);
+    max-height: 54cqh;
+    padding: 0 1.5rem 1.5rem 0;
+  }
+}
+
+/* Short and wide, such as a phone on its side: give the conversation its own column. */
+@media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+  main {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) 20rem;
+  }
+
+  .where {
+    width: 100%;
+    padding: 0 1rem;
+  }
+
+  .talk {
+    grid-area: 1 / 2;
+    align-self: stretch;
+    justify-content: flex-end;
+    width: auto;
+    max-height: none;
+    padding: 0.5rem 1rem 0.75rem;
+  }
+}
+
+/* Too little height for the small print. */
+@container (max-height: 37rem) {
+  .far,
+  .scale {
+    display: none;
+  }
+}
