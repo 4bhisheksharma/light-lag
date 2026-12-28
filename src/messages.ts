@@ -25,7 +25,7 @@ export function along({ sent, way }: Message, now: number) {
   return t < 1 ? Math.max(0, t) : Math.max(0, 2 - t)
 }
 
-const KEEP = 80
+const KEEP = 120
 
 export const loadMessages = () => recall<Message[]>('light-lag-messages', [])
 
@@ -52,7 +52,11 @@ function choose(to: Target, text: string) {
   return replies[turn % replies.length]
 }
 
+let lastId = 0
+
 export function write(to: Target, text: string): Message {
   const sent = Date.now()
-  return { id: sent, to, text, reply: choose(to, text), sent, way: (distance(to, sent) / LIGHT) * 1000, seen: false }
+  // Messages sent to everyone leave in the same instant, but each needs its own number.
+  lastId = Math.max(lastId + 1, sent)
+  return { id: lastId, to, text, reply: choose(to, text), sent, way: (distance(to, sent) / LIGHT) * 1000, seen: false }
 }
