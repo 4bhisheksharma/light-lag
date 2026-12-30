@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import { Bar } from './kit/Bar.tsx'
 import { eachFrame } from './kit/frame.ts'
+import { Help } from './kit/Help.tsx'
 import { Icon } from './kit/Icon.tsx'
 import { recall, remember } from './kit/memory.ts'
 import { Sheet } from './kit/Sheet.tsx'
@@ -209,7 +210,7 @@ export default function App() {
     <div className="page">
       <Sky facing={places.indexOf(place)} />
       <Bar name="Light Lag">
-        <button type="button" className="tool" aria-label="About" onClick={() => setSheet('about')}>
+        <button type="button" className="tool" aria-label="Help" title="Help" onClick={() => setSheet('about')}>
           <Icon name="help" />
         </button>
       </Bar>
@@ -309,22 +310,33 @@ export default function App() {
         ))}
       </Sheet>
 
-      <Sheet open={sheet === 'about'} title="Why the wait?" onClose={() => setSheet(null)}>
-        <p>Nothing travels faster than light, and radio is a kind of light. So a message to Mars takes minutes to arrive, and the answer takes just as long to come back.</p>
-        <p>The distances are real and worked out for this very second, from NASA’s orbit data. Only the Space Station and the Webb telescope get a typical distance, because they move about. You can close this page while you wait. The reply will be here when it’s due.</p>
-        <p>The replies are made up. Your messages stay in this browser and are never sent anywhere, least of all to Mars.</p>
-        <p>
-          Planet maps by{' '}
-          <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer">
-            Solar System Scope
-          </a>{' '}
-          (
-          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
-            CC BY 4.0
-          </a>
-          ) and NASA, spacecraft by NASA. Nobody has seen Haumea, Makemake, Eris, Proxima b or TRAPPIST-1e up close, so their faces are imagined. So is the one Ceres has here.
-        </p>
-      </Sheet>
+      <Help
+        open={sheet === 'about'}
+        title="How it works"
+        onClose={() => setSheet(null)}
+        steps={[
+          ['Send', 'Pick a place in space and send it a message.'],
+          ['Wait', 'Your message travels at the speed of light. The answer takes just as long to come back.'],
+          ['Come back later', 'You can close this page. The reply will be here when it’s due.'],
+          ['Private', 'Your messages stay in this browser. The replies are made up.'],
+        ]}
+        more={
+          <>
+            <p>The distances are real, worked out for this very second from NASA’s orbit data. Only the Space Station and the Webb telescope get a typical distance, because they move about.</p>
+            <p>
+              Planet maps by{' '}
+              <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer">
+                Solar System Scope
+              </a>{' '}
+              (
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+                CC BY 4.0
+              </a>
+              ) and NASA, spacecraft by NASA. Nobody has seen Haumea, Makemake, Eris, Proxima b or TRAPPIST-1e up close, so their faces are imagined. So is the one Ceres has here.
+            </p>
+          </>
+        }
+      />
     </div>
   )
 }
