@@ -1,0 +1,34 @@
+/* The page for addresses that lead nowhere. */
+.beam {
+  opacity: 0;
+}
+
+.lost .beam {
+  animation: beam 3.2s 400ms backwards linear;
+}
+
+.lost[data-on] .beam {
+  animation-name: again;
+}
+
+@keyframes beam {
+  0% {
+    opacity: 1;
+    transform: translate(-900px, 500px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(1100px, -400px);
+  }
+}
+
+@keyframes again {
+  0% {
+    opacity: 1;
+    transform: translate(-900px, 500px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(1100px, -400px);
+  }
+}
